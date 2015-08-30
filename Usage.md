@@ -1,5 +1,6 @@
 ### Configuration
 In your .env file, set the cache driver for **memcached** or **redis**.
+
 `CACHE_DRIVER=memcached`
 
 ### Repositories
@@ -84,6 +85,55 @@ class Email extends Model
         Self::observe(new BaseObserver);
     }
 }
+```
+### Using in controllers
+It is very simple, use the dependencies injector.
+
+```php
+namespace App\Http\Controllers;
+
+use App\Models\Email;
+use Illuminate\Http\Request;
+use Laravel\Lumen\Routing\Controller as BaseController;
+use App\Repositories\Eloquent\EmailRepository;
+
+class EmailController extends BaseController
+{
+
+    /**
+     * @var EmailRepository
+     */
+    private $repository;
+
+    /**
+     * @param EmailRepository $repository
+     */
+    public function __construct(EmailRepository $repository)
+    {
+        $this->repository = $repository;
+    }
+
+    /**
+     * @return \Symfony\Component\HttpFoundation\Response
+     */
+    public function index(Request $request)
+    {
+        return response()->json($this->repository->findAllPaginate($request, 5));
+    }
+
+    /**
+     * @param $id
+     * @return \Symfony\Component\HttpFoundation\Response
+     */
+    public function get($id)
+    {
+        $email = $this->repository->find($id);
+        if (! $email) {
+            throw new StoreResourceFailedException('Email not found');
+        }
+
+        return response()->json($email);
+    }
 ```
 
 [← Installation](https://github.com/rlacerda83/lumem-elocache/wiki/Installation)
