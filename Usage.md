@@ -61,7 +61,7 @@ class EmailRepository extends AbstractRepository
 
 The AbstractRepository has the following methods:
 - `create(array $data)`
-- `update(array $data, $id, $attribute="id")`
+- `update(array $data, $model)`
 - `delete($id)`
 - `find($id, $columns = array('*'))` - **cached**
 - `findBy($attribute, $value, $columns = array('*'))` - **cached**
