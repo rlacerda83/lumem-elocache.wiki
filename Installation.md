@@ -8,18 +8,15 @@ You must then modify your `composer.json` file and run `composer update` to incl
 
 ```json
 "require": {
-    "rlacerda83/lumem-elocache": "@dev"
+    "rlacerda83/lumem-elocache": "1.*"
 }
 ```
 
 Or you can run the `composer require` command from your terminal.
 
 ```
-composer require rlacerda83/lumem-elocache:@dev
+composer require rlacerda83/lumem-elocache:1.*
 ```
-
-> At this time the package is still in a developmental stage and as such does not have a **stable** release.
-> You may need to set your `minimum-stability` to `dev`.
 
 ## Drivers
 
